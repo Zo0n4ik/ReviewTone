@@ -1,0 +1,15 @@
+{
+  "source": "https://raw.githubusercontent.com/sismetanin/rureviews/master/women-clothing-accessories.3-class.balanced.csv",
+  "authors": "Sergey Smetanin, Michail Komarov (2019)",
+  "source_sha256": "db226708d966a1506560136ef85b33ea326eaf6119465d4b1edb5bf9395330fd",
+  "subset_sha256": "816f810da5b8cae68b1346d54df9a6d7b8dff34ee2d46f4d76b388a711668956",
+  "license": "Apache-2.0; see LICENSE-RuReviews.txt",
+  "random_state": 42,
+  "rows": 9000,
+  "classes": {
+    "neutral": 3000,
+    "negative": 3000,
+    "positive": 3000
+  },
+  "conflicting_cleaned_texts_removed": 333
+}

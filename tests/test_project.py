@@ -1,0 +1,129 @@
+"""Проверки сайта на временной базе: личная история не меняется."""
+import csv
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from app import create_app
+from config import BASE_DIR, LABELS, METRICS_PATH
+from database import get_reviews, get_statistics
+from sentiment import analyze_review, has_many_unknown_words, load_model
+from text_processing import clean_text
+from train_model import load_dataset
+
+
+class ProjectTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bundle = load_model()
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.database = Path(self.directory.name) / "test.sqlite3"
+        self.app = create_app(self.database)
+        self.app.config["TESTING"] = True
+        self.client = self.app.test_client()
+        self.client.get("/")
+        with self.client.session_transaction() as session:
+            self.token = session["csrf_token"]
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def submit(self, text):
+        return self.client.post("/", data={"text": text, "csrf_token": self.token})
+
+    def test_all_pages_and_empty_database(self):
+        for path in ["/", "/history", "/statistics", "/model", "/static/style.css"]:
+            with self.subTest(path=path):
+                with self.client.get(path) as response:
+                    self.assertEqual(response.status_code, 200)
+        self.assertEqual(get_statistics(self.database)[0], [])
+
+    def test_analysis_is_saved_and_refresh_does_not_duplicate(self):
+        response = self.submit("Отличное платье, ткань приятная, очень довольна покупкой!")
+        self.assertEqual(response.status_code, 302)
+        for _ in range(2):
+            self.assertEqual(self.client.get(response.location).status_code, 200)
+        rows = get_reviews(path=self.database)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["sentiment"], "positive")
+        self.assertTrue(0 <= rows[0]["confidence"] <= 1)
+
+    def test_invalid_inputs_are_not_saved(self):
+        for text in ["", "  ", "!!!", "hello world", "а" * 3001, "щщщщщщщщщщ"]:
+            with self.subTest(text=text[:20]):
+                response = self.submit(text)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn('role="alert"', response.get_data(as_text=True))
+        self.assertEqual(len(get_reviews(path=self.database)), 0)
+
+    def test_csrf_required(self):
+        self.assertEqual(self.client.post("/", data={"text": "Хорошее платье"}).status_code, 400)
+        self.assertEqual(len(get_reviews(path=self.database)), 0)
+
+    def test_saved_html_is_escaped(self):
+        response = self.submit("Хорошее платье <script>alert('test')</script>")
+        html = self.client.get(response.location).get_data(as_text=True)
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;", html)
+
+    def test_filter_and_statistics(self):
+        self.submit("Отличное платье, очень довольна!")
+        self.submit("Ужасное качество, ткань плохая, швы кривые.")
+        counts, days = get_statistics(self.database)
+        self.assertEqual(sum(row["total"] for row in counts), 2)
+        self.assertEqual(days[0]["total"], 2)
+        self.assertEqual(self.client.get("/history?sentiment=negative").status_code, 200)
+        self.assertEqual(self.client.get("/history?sentiment=' OR 1=1--").status_code, 400)
+
+    def test_missing_pages_and_request_limit(self):
+        self.assertEqual(self.client.get("/result/999").status_code, 404)
+        self.assertEqual(self.client.get("/missing").status_code, 404)
+        self.assertEqual(self.client.post("/", data={"text": "x" * 40000}).status_code, 413)
+        self.assertEqual(self.client.get("/history?page=-1").status_code, 200)
+
+    def test_sql_constraints(self):
+        connection = sqlite3.connect(self.database)
+        try:
+            with self.assertRaises(sqlite3.IntegrityError):
+                connection.execute(
+                    "INSERT INTO reviews (text, sentiment, confidence, model_version) VALUES (?, ?, ?, ?)",
+                    ("Отзыв", "wrong", 2.0, "test"),
+                )
+        finally:
+            connection.close()
+
+    def test_model_and_data_consistency(self):
+        texts, labels = load_dataset(BASE_DIR / "data" / "reviews.csv")
+        metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(texts), 9000)
+        self.assertEqual(set(labels), set(LABELS))
+        self.assertEqual(metrics["train_size"] + metrics["test_size"], len(texts))
+        self.assertEqual(metrics["version"], self.bundle["version"])
+        self.assertEqual(len(set(texts)), len(texts))
+        with (BASE_DIR / "data" / "test_predictions.csv").open(encoding="utf-8") as file:
+            predictions = list(csv.DictReader(file))
+        correct = sum(row["expected"] == row["predicted"] for row in predictions)
+        self.assertAlmostEqual(correct / len(predictions), metrics["accuracy"])
+
+    def test_negation_is_preserved_and_three_classes_available(self):
+        self.assertEqual(clean_text("НЕ подошёл! Ёлка https://example.com"), "не подошел елка")
+        self.assertEqual(set(self.bundle["pipeline"].classes_), set(LABELS))
+        for text in ["Платье замечательное", "Качество ужасное", "Заказ пришел, размер средний"]:
+            label, confidence = analyze_review(text, self.bundle)
+            self.assertIn(label, LABELS)
+            self.assertTrue(0 <= confidence <= 1)
+
+    def test_unknown_vocabulary_warning(self):
+        text = "Платье фывапролд"
+        self.assertTrue(has_many_unknown_words(text, self.bundle))
+        response = self.submit(text)
+        html = self.client.get(response.location).get_data(as_text=True)
+        self.assertIn("много незнакомых модели слов", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}О модели{% endblock %}
+{% block content %}
+<p class="eyebrow">Как устроен анализ</p>
+<h1>Модель и её качество</h1>
+<p class="intro">TF-IDF + логистическая регрессия. Проверка на отдельной части реальных отзывов, которая не участвовала в обучении.</p>
+<div class="summary">
+    <section class="card"><p>Обучающих отзывов</p><strong class="number">{{ metrics.train_size }}</strong></section>
+    <section class="card"><p>Проверочных отзывов</p><strong class="number">{{ metrics.test_size }}</strong></section>
+    <section class="card"><p>Accuracy</p><strong class="number">{{ (metrics.accuracy * 100)|round(1) }}%</strong></section>
+    <section class="card"><p>Macro F1</p><strong class="number">{{ metrics.macro_f1|round(3) }}</strong></section>
+</div>
+<div class="layout">
+    <section class="card">
+        <h2>Как получается ответ</h2>
+        <ol class="steps">
+            <li>Текст переводится в нижний регистр, удаляются ссылки и лишние символы.</li>
+            <li>TF-IDF превращает слова и пары слов в числовые признаки.</li>
+            <li>Логистическая регрессия оценивает три класса тональности.</li>
+            <li>Класс с наибольшей оценкой становится результатом.</li>
+        </ol>
+        <p>Accuracy — доля правильных ответов. Macro F1 — среднее F1 трёх классов с одинаковым весом каждого класса.</p>
+        <h2>Ограничения</h2>
+        <p>Источник — RuReviews: отзывы об одежде и аксессуарах. Разметка получена из пользовательских оценок, поэтому встречаются спорные примеры. Другие темы, сарказм и противоречивые отзывы могут распознаваться хуже.</p>
+        <p><a href="https://github.com/sismetanin/rureviews">Источник данных и лицензия Apache 2.0</a></p>
+    </section>
+    <section class="card">
+        <h2>Матрица ошибок</h2>
+        <p class="muted">Строка — настоящий класс, столбец — прогноз. На диагонали правильные ответы.</p>
+        <div class="table-scroll"><table class="matrix">
+            <thead><tr><th>Факт / прогноз</th>{% for label in labels %}<th>{{ label_names[label] }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for line in metrics.confusion_matrix %}{% set row_index = loop.index0 %}<tr>
+                <th>{{ label_names[labels[row_index]] }}</th>
+                {% for value in line %}<td {% if loop.index0 == row_index %}class="diagonal"{% endif %}>{{ value }}</td>{% endfor %}
+            </tr>{% endfor %}</tbody>
+        </table></div>
+        <p class="muted">Разделение 80/20, random_state = 42. Версия модели: {{ metrics.version }}.</p>
+    </section>
+</div>
+{% endblock %}

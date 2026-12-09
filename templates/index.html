@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="eyebrow">Анализ текста</p>
+<h1>Что говорит покупатель?</h1>
+<p class="intro">Введите отзыв на русском языке. Модель определит его тональность и сохранит результат в истории.</p>
+<div class="layout">
+    <section class="card">
+        <h2>Новый отзыв</h2>
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="text">Текст отзыва</label>
+            <textarea id="text" name="text" rows="8" minlength="3" maxlength="3000" required placeholder="Например: Платье отличное, ткань приятная, размер подошёл. Покупкой довольна!">{{ text }}</textarea>
+            <p class="muted">От 3 до 3000 символов. Лучше всего подходят отзывы об одежде и аксессуарах.</p>
+            {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+            <button type="submit">Проанализировать</button>
+        </form>
+    </section>
+    <aside class="card">
+        <h2>Три типа отзывов</h2>
+        <p><span class="badge positive">Положительный</span></p>
+        <p>Покупатель доволен качеством или покупкой.</p>
+        <p><span class="badge neutral">Нейтральный</span></p>
+        <p>Спокойная оценка или смешанные впечатления.</p>
+        <p><span class="badge negative">Отрицательный</span></p>
+        <p>Жалобы, недостатки и разочарование.</p>
+        <hr>
+        <p class="muted">Модель может ошибаться, особенно на иронии, коротких фразах и незнакомых темах.</p>
+    </aside>
+</div>
+{% endblock %}

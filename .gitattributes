@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.bat text eol=crlf
+# Сохраняем точные байты выборки: её SHA-256 записан в модели.
+*.csv -text
+*.joblib binary

@@ -1,0 +1,7 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.runtime/tools/python.exe",
+    "files.encoding": "utf8",
+    "editor.tabSize": 4,
+    "files.exclude": {"**/__pycache__": true, ".runtime": true, ".venv": true},
+    "python.analysis.exclude": [".runtime/**", ".venv/**"]
+}

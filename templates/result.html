@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Результат анализа{% endblock %}
+{% block content %}
+<p class="eyebrow">Результат № {{ review.id }}</p>
+<h1>Отзыв проанализирован</h1>
+<section class="card result-card">
+    <span class="badge {{ review.sentiment }}">{{ label_names[review.sentiment] }}</span>
+    <h2>Оценка уверенности: {{ (review.confidence * 100)|round(1) }}%</h2>
+    <p class="muted">Это оценка модели, а не гарантия правильного ответа.</p>
+    {% if review.confidence < 0.55 %}<p class="notice">Модель сомневается. Проверьте результат вручную.</p>{% endif %}
+    {% if unknown_words %}<p class="notice">В отзыве много незнакомых модели слов. Результат может быть неточным, даже при высокой оценке уверенности.</p>{% endif %}
+    <blockquote>{{ review.text }}</blockquote>
+    <p class="muted">Сохранено {{ review.created_at }} UTC · Модель {{ review.model_version }}</p>
+    <a class="button" href="{{ url_for('index') }}">Проверить другой отзыв</a>
+    <a class="text-link" href="{{ url_for('history') }}">Открыть историю</a>
+</section>
+{% endblock %}

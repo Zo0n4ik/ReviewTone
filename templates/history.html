@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}История{% endblock %}
+{% block content %}
+<p class="eyebrow">Сохранённые данные</p>
+<h1>История отзывов</h1>
+<p class="intro">Здесь появляются отзывы, которые вы проверили на сайте. По 20 записей на странице.</p>
+<section class="card">
+    <form method="get" class="filter">
+        <label for="sentiment">Тональность</label>
+        <select id="sentiment" name="sentiment">
+            <option value="">Все отзывы</option>
+            {% for label in labels %}<option value="{{ label }}" {% if selected == label %}selected{% endif %}>{{ label_names[label] }}</option>{% endfor %}
+        </select>
+        <button type="submit">Показать</button>
+    </form>
+    {% if rows %}
+    <div class="table-scroll"><table>
+        <thead><tr><th>№ / дата UTC</th><th>Отзыв</th><th>Тональность</th><th>Уверенность</th></tr></thead>
+        <tbody>{% for row in rows %}<tr>
+            <td><a href="{{ url_for('result', review_id=row.id) }}">№ {{ row.id }}</a><br><span class="muted">{{ row.created_at }}</span></td>
+            <td class="review-text">{{ row.text }}</td>
+            <td><span class="badge {{ row.sentiment }}">{{ label_names[row.sentiment] }}</span></td>
+            <td>{{ (row.confidence * 100)|round(1) }}%</td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="empty">На этой странице отзывов нет. <a href="{{ url_for('index') }}">Проанализировать отзыв</a></p>{% endif %}
+    <div class="pagination">
+        {% if page > 1 %}<a href="{{ url_for('history', sentiment=selected, page=page-1) }}">Предыдущая</a>{% endif %}
+        <span>Страница {{ page }}</span>
+        {% if rows|length == 20 %}<a href="{{ url_for('history', sentiment=selected, page=page+1) }}">Следующая</a>{% endif %}
+    </div>
+</section>
+{% endblock %}
