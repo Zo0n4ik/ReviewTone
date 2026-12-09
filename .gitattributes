@@ -7,5 +7,6 @@
 *.sql text eol=lf
 *.bat text eol=crlf
 # Сохраняем точные байты выборки: её SHA-256 записан в модели.
-*.csv -text
+*.csv -text whitespace=-trailing-space
 *.joblib binary
+*.gz binary

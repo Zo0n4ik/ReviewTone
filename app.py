@@ -16,6 +16,12 @@ def create_app(database_path=DATABASE_PATH):
     init_database(database_path)
     bundle = load_model()
     metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    evaluation_path = METRICS_PATH.parent / "evaluation.json"
+    evaluation = None
+    if evaluation_path.exists():
+        candidate = json.loads(evaluation_path.read_text(encoding="utf-8"))
+        if candidate["version"] == bundle["version"]:
+            evaluation = candidate
 
     @app.context_processor
     def common_data():
@@ -48,7 +54,9 @@ def create_app(database_path=DATABASE_PATH):
         if review is None:
             abort(404)
         unknown_words = has_many_unknown_words(review["text"], bundle)
-        return render_template("result.html", review=review, unknown_words=unknown_words)
+        outdated = review["model_version"] != bundle["version"]
+        return render_template("result.html", review=review, unknown_words=unknown_words,
+                               outdated=outdated)
 
     @app.get("/history")
     def history():
@@ -71,7 +79,7 @@ def create_app(database_path=DATABASE_PATH):
 
     @app.get("/model")
     def model_info():
-        return render_template("model.html", metrics=metrics)
+        return render_template("model.html", metrics=metrics, evaluation=evaluation)
 
     @app.errorhandler(400)
     def bad_request(error):

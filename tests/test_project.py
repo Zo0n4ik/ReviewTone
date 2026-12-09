@@ -11,7 +11,7 @@ from config import BASE_DIR, LABELS, METRICS_PATH
 from database import get_reviews, get_statistics
 from sentiment import analyze_review, has_many_unknown_words, load_model
 from text_processing import clean_text
-from train_model import load_dataset
+from train_model import load_dataset, read_rows
 
 
 class ProjectTests(unittest.TestCase):
@@ -99,9 +99,11 @@ class ProjectTests(unittest.TestCase):
     def test_model_and_data_consistency(self):
         texts, labels = load_dataset(BASE_DIR / "data" / "reviews.csv")
         metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(len(texts), 9000)
+        metadata = json.loads((BASE_DIR / "data" / "metadata.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(texts), metadata["rows"])
         self.assertEqual(set(labels), set(LABELS))
-        self.assertEqual(metrics["train_size"] + metrics["test_size"], len(texts))
+        self.assertEqual(metrics["real_train_size"] + metrics["validation_size"] + metrics["test_size"], len(texts))
+        self.assertEqual(metrics["real_train_size"] + metrics["synthetic_train_size"], metrics["train_size"])
         self.assertEqual(metrics["version"], self.bundle["version"])
         self.assertEqual(len(set(texts)), len(texts))
         with (BASE_DIR / "data" / "test_predictions.csv").open(encoding="utf-8") as file:
@@ -123,6 +125,64 @@ class ProjectTests(unittest.TestCase):
         response = self.submit(text)
         html = self.client.get(response.location).get_data(as_text=True)
         self.assertIn("много незнакомых модели слов", html)
+
+    def test_user_examples_are_correct(self):
+        with (BASE_DIR / "data" / "user_examples.csv").open(encoding="utf-8") as file:
+            examples = list(csv.DictReader(file))
+        for row in examples:
+            with self.subTest(text=row["text"]):
+                result, confidence = analyze_review(row["text"], self.bundle)
+                self.assertEqual(result, row["sentiment"])
+
+    def test_training_and_evaluation_do_not_overlap(self):
+        rows = read_rows(BASE_DIR / "data" / "reviews.csv")
+        parts = {"train": set(), "validation": set(), "test": set()}
+        for row in rows:
+            parts[row["split"]].add(clean_text(row["text"]))
+        self.assertFalse(parts["train"] & parts["test"])
+        self.assertFalse(parts["train"] & parts["validation"])
+        self.assertFalse(parts["test"] & parts["validation"])
+        with (BASE_DIR / "data" / "colloquial_train.csv").open(encoding="utf-8") as file:
+            synthetic = {clean_text(row["text"]) for row in csv.DictReader(file)}
+        self.assertFalse(synthetic & (parts["train"] | parts["validation"] | parts["test"]))
+        for name in ["challenge.csv", "user_examples.csv", "acceptance.csv"]:
+            with (BASE_DIR / "data" / name).open(encoding="utf-8") as file:
+                checks = {clean_text(row["text"]) for row in csv.DictReader(file)}
+            self.assertFalse(checks & synthetic)
+            self.assertFalse(checks & parts["train"])
+        with (BASE_DIR / "data" / "baseline_test_predictions.csv").open(encoding="utf-8") as file:
+            old_test = {row["text"] for row in csv.DictReader(file)}
+        self.assertTrue(old_test <= parts["test"])
+
+    def test_quality_does_not_regress(self):
+        metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+        self.assertGreater(metrics["accuracy"], 0.74)
+        with (BASE_DIR / "data" / "acceptance.csv").open(encoding="utf-8") as file:
+            examples = list(csv.DictReader(file))
+        correct = 0
+        for row in examples:
+            label, confidence = analyze_review(row["text"], self.bundle)
+            if label == row["sentiment"]:
+                correct += 1
+        self.assertGreaterEqual(correct, 26)
+
+    def test_old_result_can_be_checked_again(self):
+        connection = sqlite3.connect(self.database)
+        try:
+            connection.execute(
+                "INSERT INTO reviews (text, sentiment, confidence, model_version) VALUES (?, ?, ?, ?)",
+                ("Платье хуйня", "positive", 0.65, "old-version"),
+            )
+            connection.commit()
+        finally:
+            connection.close()
+        response = self.client.get("/result/1")
+        self.assertIn("Проверить новой моделью", response.get_data(as_text=True))
+        response = self.submit("Платье хуйня")
+        self.assertEqual(response.status_code, 302)
+        rows = get_reviews(path=self.database)
+        self.assertEqual(rows[0]["sentiment"], "negative")
+        self.assertEqual(rows[1]["model_version"], "old-version")
 
 
 if __name__ == "__main__":

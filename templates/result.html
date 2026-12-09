@@ -4,6 +4,16 @@
 <p class="eyebrow">Результат № {{ review.id }}</p>
 <h1>Отзыв проанализирован</h1>
 <section class="card result-card">
+    {% if outdated %}
+    <div class="notice">
+        <p>Этот результат получен старой версией модели. Сейчас доступна улучшенная модель.</p>
+        <form method="post" action="{{ url_for('index') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="text" value="{{ review.text }}">
+            <button type="submit">Проверить новой моделью</button>
+        </form>
+    </div>
+    {% endif %}
     <span class="badge {{ review.sentiment }}">{{ label_names[review.sentiment] }}</span>
     <h2>Оценка уверенности: {{ (review.confidence * 100)|round(1) }}%</h2>
     <p class="muted">Это оценка модели, а не гарантия правильного ответа.</p>

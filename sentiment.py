@@ -16,7 +16,9 @@ def analyze_review(text, bundle):
     if len(cleaned) < 3 or not any("а" <= letter <= "я" for letter in cleaned):
         raise ValueError("Введите содержательный отзыв на русском языке.")
     model = bundle["pipeline"]
-    vector = model.named_steps["tfidf"].transform([cleaned])
+    # Проверяем знакомые слова, чтобы случайные буквы с общими частями
+    # не превращались в осмысленный прогноз символьной модели.
+    vector = get_word_vectorizer(bundle).transform([cleaned])
     if vector.nnz == 0:
         raise ValueError("Модель не знает слов этого отзыва. Попробуйте описать покупку подробнее.")
     probabilities = model.predict_proba([cleaned])[0]
@@ -27,11 +29,18 @@ def analyze_review(text, bundle):
     return sentiment, scores[sentiment]
 
 
+def get_word_vectorizer(bundle):
+    features = bundle["pipeline"].named_steps["tfidf"]
+    if hasattr(features, "transformer_list"):
+        return dict(features.transformer_list)["words"]
+    return features
+
+
 def has_many_unknown_words(text, bundle):
     """Предупреждаем о незнакомой лексике, не меняя ответ модели вручную."""
     words = clean_text(text).split()
     words = [word for word in words if len(word) >= 2]
-    vocabulary = bundle["pipeline"].named_steps["tfidf"].vocabulary_
+    vocabulary = get_word_vectorizer(bundle).vocabulary_
     known_count = 0
     for word in words:
         if word in vocabulary:
