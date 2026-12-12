@@ -1,0 +1,25 @@
+test_acceptance_excluded (test_project.ProjectTests.test_acceptance_excluded) ... ok
+test_all_pages_and_empty_database (test_project.ProjectTests.test_all_pages_and_empty_database) ... ok
+test_analysis_is_saved_and_refresh_does_not_duplicate (test_project.ProjectTests.test_analysis_is_saved_and_refresh_does_not_duplicate) ... ok
+test_checksum_before_deserialization (test_project.ProjectTests.test_checksum_before_deserialization) ... ok
+test_csrf_required (test_project.ProjectTests.test_csrf_required) ... ok
+test_distribution_and_bounds (test_project.ProjectTests.test_distribution_and_bounds) ... ok
+test_exact_page_and_literal_search (test_project.ProjectTests.test_exact_page_and_literal_search) ... ok
+test_filter_and_statistics (test_project.ProjectTests.test_filter_and_statistics) ... ok
+test_invalid_inputs_are_not_saved (test_project.ProjectTests.test_invalid_inputs_are_not_saved) ... ok
+test_missing_pages_and_request_limit (test_project.ProjectTests.test_missing_pages_and_request_limit) ... ok
+test_model_and_data_consistency (test_project.ProjectTests.test_model_and_data_consistency) ... ok
+test_negation_is_preserved_and_three_classes_available (test_project.ProjectTests.test_negation_is_preserved_and_three_classes_available) ... ok
+test_old_result_can_be_checked_again (test_project.ProjectTests.test_old_result_can_be_checked_again) ... ok
+test_quality_does_not_regress (test_project.ProjectTests.test_quality_does_not_regress) ... ok
+test_saved_html_is_escaped (test_project.ProjectTests.test_saved_html_is_escaped) ... ok
+test_sql_constraints (test_project.ProjectTests.test_sql_constraints) ... ok
+test_training_and_evaluation_do_not_overlap (test_project.ProjectTests.test_training_and_evaluation_do_not_overlap) ... ok
+test_unavailable_model_keeps_history (test_project.ProjectTests.test_unavailable_model_keeps_history) ... ok
+test_unknown_vocabulary_warning (test_project.ProjectTests.test_unknown_vocabulary_warning) ... ok
+test_user_examples_are_correct (test_project.ProjectTests.test_user_examples_are_correct) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 19.114s
+
+OK

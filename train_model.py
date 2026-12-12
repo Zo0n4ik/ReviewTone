@@ -1,4 +1,4 @@
-"""Обучение двух вариантов. Выбор по validation, итоговая проверка по test."""
+"""Обучение выбранной на validation конфигурации. Сравнение в experiments.py."""
 import csv
 import gzip
 import hashlib
@@ -6,6 +6,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from scipy.special import softmax
+from sklearn.metrics import log_loss
 import joblib
 import sklearn
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -85,14 +87,14 @@ def create_model(use_characters):
         )
     return Pipeline([
         ("tfidf", features),
-        ("classifier", LogisticRegression(C=3.0, max_iter=500, random_state=42)),
+        ("classifier", LogisticRegression(C=0.5, solver="saga", tol=0.001, max_iter=500, random_state=42)),
     ])
 
 
 def measure(model, texts, labels):
     predictions = model.predict(texts)
     return {
-        "size": len(texts),
+        "size": len(labels),
         "accuracy": accuracy_score(labels, predictions),
         "macro_f1": f1_score(labels, predictions, average="macro", zero_division=0),
         "labels": LABELS,
@@ -113,57 +115,58 @@ def train():
     dataset_path = DATA_DIR / "reviews.csv"
     load_dataset(dataset_path)  # Проверка меток и отсутствия повторов.
     rows = read_rows(dataset_path)
+    if {r["split"] for r in rows} != {"train", "validation", "test"}:
+        raise ValueError("Проверьте разделение данных")
     train_texts, train_labels = get_split(rows, "train")
     validation_texts, validation_labels = get_split(rows, "validation")
     test_texts, test_labels = get_split(rows, "test")
     excluded = set(clean_text(row["text"]) for row in rows)
-    for name in ["challenge.csv", "user_examples.csv"]:
+    for name in ["challenge.csv", "user_examples.csv", "acceptance.csv"]:
         excluded.update(clean_text(row["text"]) for row in read_rows(DATA_DIR / name))
     colloquial = prepare_colloquial(excluded)
     real_train_size = len(train_texts)
     for row in colloquial:
         train_texts.append(row["text"])
         train_labels.append(row["sentiment"])
-    # Дополнительным примерам даём больший вес: редкая лексика должна обучаться.
+    # Повышаем вес редких разговорных формулировок.
     weights = [1.0] * real_train_size + [3.0] * len(colloquial)
-    comparisons = []
-    # Это открытый набор разработки, а не независимый тест качества.
-    development = read_rows(DATA_DIR / "challenge.csv") + read_rows(DATA_DIR / "user_examples.csv")
-    development_texts = [clean_text(row["text"]) for row in development]
-    development_labels = [row["sentiment"] for row in development]
-    best_model = None
-    best_score = -1
-    best_name = ""
-    for name, use_characters in [("words", False), ("words_and_characters", True)]:
-        print("Обучение:", name, flush=True)
-        model = create_model(use_characters)
-        model.fit(train_texts, train_labels, classifier__sample_weight=weights)
-        validation = measure(model, validation_texts, validation_labels)
-        development_score = accuracy_score(development_labels, model.predict(development_texts))
-        selection_score = 0.8 * validation["macro_f1"] + 0.2 * development_score
-        comparisons.append({"name": name, "validation": validation,
-                            "development_accuracy": development_score,
-                            "selection_score": selection_score})
-        print("Validation macro F1:", validation["macro_f1"], "Development accuracy:", development_score, flush=True)
-        if selection_score > best_score:
-            best_model = model
-            best_score = selection_score
-            best_name = name
-    # Test открываем только после выбора варианта по validation.
-    metrics = measure(best_model, test_texts, test_labels)
+    best_model = create_model(True)
+    # При равной частоте на границе max_features разные версии NumPy
+    # могут выбирать разные слова. Фиксируем словари исходного train.
     if dataset_path.exists():
         dataset_bytes = dataset_path.read_bytes()
     else:
         dataset_bytes = gzip.decompress((DATA_DIR / "reviews.csv.gz").read_bytes())
     dataset_hash = hashlib.sha256(dataset_bytes).hexdigest()
+    if dataset_hash == "41e518b9f2e8878059fe2b639c8f7ffdd319f474ec9c6edc01df0ad956033c7a":
+        with gzip.open(DATA_DIR / "vocabulary.json.gz", "rt", encoding="utf-8") as file:
+            vocab = json.load(file)
+        for key, vectorizer in best_model[0].transformer_list:
+            vectorizer.set_params(vocabulary=vocab[key])
+    best_model.fit(train_texts, train_labels, classifier__sample_weight=weights)
+    # Температура влияет на уверенность, но сохраняет порядок классов.
+    logits = best_model.decision_function(validation_texts)
+    losses = {str(t): float(log_loss(validation_labels, softmax(logits / t, axis=1)))
+              for t in (0.7, 0.8, 0.9, 1.0, 1.1, 1.2)}
+    temperature = float(min(losses, key=losses.get))
+    best_model[-1].coef_ /= temperature
+    best_model[-1].intercept_ /= temperature
+    validation = measure(best_model, validation_texts, validation_labels)
+    best_name = "words_and_characters"
+    comparisons = [{"name": best_name, "validation": validation}]
+    # Test открываем только после выбора варианта по validation.
+    metrics = measure(best_model, test_texts, test_labels)
     recipe = dataset_hash + json.dumps(comparisons, sort_keys=True)
     recipe += (DATA_DIR / "colloquial_templates.json").read_text(encoding="utf-8")
+    recipe += (BASE_DIR / "text_processing.py").read_text(encoding="utf-8")
     recipe += Path(__file__).read_text(encoding="utf-8")
     version = hashlib.sha256(recipe.encode("utf-8")).hexdigest()[:12]
     metrics.update({
         "version": version,
         "dataset_sha256": dataset_hash,
         "sklearn_version": sklearn.__version__,
+        "temperature": temperature,
+        "validation_log_loss": losses,
         "random_state": 42,
         "model_type": best_name,
         "train_size": len(train_texts),
@@ -176,6 +179,7 @@ def train():
     })
     MODEL_PATH.parent.mkdir(exist_ok=True)
     joblib.dump({"pipeline": best_model, "version": version}, MODEL_PATH, compress=3)
+    MODEL_PATH.with_suffix(".sha256").write_text(hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest())
     save_predictions(best_model, test_texts, test_labels, "test_predictions.csv")
     for name in ["challenge", "user_examples"]:
         checks = read_rows(DATA_DIR / (name + ".csv"))
@@ -183,16 +187,6 @@ def train():
         labels = [row["sentiment"] for row in checks]
         metrics[name] = measure(best_model, texts, labels)
         save_predictions(best_model, texts, labels, name + "_predictions.csv")
-    # Сравнение со старой моделью на ТОМ ЖЕ test, без его использования в подборе.
-    baseline_path = BASE_DIR / "instance" / "baseline.joblib"
-    if baseline_path.exists():
-        baseline = joblib.load(baseline_path)["pipeline"]
-        metrics["baseline_same_test"] = measure(baseline, test_texts, test_labels)
-        checks = read_rows(DATA_DIR / "challenge.csv")
-        metrics["baseline_challenge"] = measure(
-            baseline, [clean_text(row["text"]) for row in checks],
-            [row["sentiment"] for row in checks],
-        )
     METRICS_PATH.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Выбран:", best_name, "Test accuracy:", metrics["accuracy"], flush=True)
     print("Разговорные проверки:", metrics["challenge"]["accuracy"], flush=True)

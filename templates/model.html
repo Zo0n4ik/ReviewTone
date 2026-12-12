@@ -5,10 +5,10 @@
 <h1>Модель и её качество</h1>
 <p class="intro">TF-IDF + логистическая регрессия. Проверка на отдельной части реальных отзывов, которая не участвовала в обучении.</p>
 <div class="summary">
-    <section class="card"><p>Обучающих отзывов</p><strong class="number">{{ metrics.train_size }}</strong></section>
+    <section class="card"><p>Примеров в обучении</p><strong class="number">{{ metrics.train_size }}</strong></section>
     <section class="card"><p>Проверочных отзывов</p><strong class="number">{{ metrics.test_size }}</strong></section>
-    <section class="card"><p>Accuracy</p><strong class="number">{{ (metrics.accuracy * 100)|round(1) }}%</strong></section>
-    <section class="card"><p>Macro F1</p><strong class="number">{{ metrics.macro_f1|round(3) }}</strong></section>
+    <section class="card"><p>Accuracy</p><strong class="number">{{ (metrics.accuracy * 100)|round(2) }}%</strong></section>
+    <section class="card"><p>Macro F1</p><strong class="number">{{ metrics.macro_f1|round(4) }}</strong></section>
 </div>
 <section class="card" style="margin-bottom: 22px">
     <h2>Что изменилось в обучении</h2>
@@ -18,9 +18,9 @@
     <p>Исправлено {{ evaluation.user_examples.correct }} из {{ evaluation.user_examples.size }} известных примеров ошибок. На дополнительных {{ evaluation.acceptance.size }} авторских фразах, не входящих в обучение и критерий выбора: {{ evaluation.acceptance.correct }} правильных ответов.</p>
     <p class="muted">Это небольшие ручные проверки. Основная оценка качества — показатели на {{ metrics.test_size }} реальных тестовых отзывах выше.</p>
     {% endif %}
-    {% if metrics.baseline_same_test %}<p>На том же тесте старая модель: {{ (metrics.baseline_same_test.accuracy * 100)|round(1) }}%, новая: {{ (metrics.accuracy * 100)|round(1) }}% правильных ответов.</p>{% endif %}
+    {% if metrics.baseline_same_test %}<p>На том же тесте старая модель: {{ (metrics.baseline_same_test.accuracy * 100)|round(2) }}%, новая: {{ (metrics.accuracy * 100)|round(2) }}% правильных ответов.</p>{% endif %}
 </section>
-<div class="layout">
+<div class="layout quality">
     <section class="card">
         <h2>Как получается ответ</h2>
         <ol class="steps">
@@ -44,6 +44,10 @@
                 {% for value in line %}<td {% if loop.index0 == row_index %}class="diagonal"{% endif %}>{{ value }}</td>{% endfor %}
             </tr>{% endfor %}</tbody>
         </table></div>
+        <h2>Метрики по классам</h2>
+        <div class="table-scroll"><table><thead><tr><th>Класс</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+        <tbody>{% for label in labels %}<tr><th>{{ label_names[label] }}</th>
+        {% for key in ['precision','recall','f1-score'] %}<td>{{ metrics.report[label][key]|round(3) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
         <p class="muted">Отдельные train, validation и test. Seed = 42. Версия модели: {{ metrics.version }}.</p>
     </section>
 </div>

@@ -22,7 +22,7 @@ text,expected,predicted
 консультант обматерил меня и послал нахуй,negative,negative
 просто залупа а не обувь,negative,negative
 пиздец порвалось даже не успел надеть,negative,negative
-не понравился пиджак покупать не советую,negative,neutral
+не понравился пиджак покупать не советую,negative,negative
 не рекомендую это покупать,negative,negative
 покупкой недоволен деньги потрачены зря,negative,negative
 швы разошлись после первой стирки,negative,negative
@@ -36,7 +36,7 @@ text,expected,predicted
 блин на этикетке указан полиэстер,neutral,neutral
 ничего сказать не могу еще не носил,neutral,neutral
 часть понравилась часть не очень средняя оценка,neutral,neutral
-не отлично и не ужасно вполне средне,neutral,positive
+не отлично и не ужасно вполне средне,neutral,neutral
 нормально без особого восторга,neutral,neutral
 цвет серый длина до колена,neutral,neutral
 обычная покупка без сильных впечатлений,neutral,neutral

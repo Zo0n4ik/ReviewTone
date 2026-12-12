@@ -6,6 +6,7 @@
 <p class="intro">Здесь появляются отзывы, которые вы проверили на сайте. По 20 записей на странице.</p>
 <section class="card">
     <form method="get" class="filter">
+        <input type="search" aria-label="Поиск по тексту" name="q" value="{{ search }}" maxlength="150" placeholder="Поиск по тексту">
         <label for="sentiment">Тональность</label>
         <select id="sentiment" name="sentiment">
             <option value="">Все отзывы</option>
@@ -23,11 +24,11 @@
             <td>{{ (row.confidence * 100)|round(1) }}%</td>
         </tr>{% endfor %}</tbody>
     </table></div>
-    {% else %}<p class="empty">На этой странице отзывов нет. <a href="{{ url_for('index') }}">Проанализировать отзыв</a></p>{% endif %}
+    {% else %}<p class="empty">Нет подходящих записей. <a href="/history">Сбросить фильтры</a> · <a href="{{ url_for('index') }}">Проанализировать отзыв</a></p>{% endif %}
     <div class="pagination">
-        {% if page > 1 %}<a href="{{ url_for('history', sentiment=selected, page=page-1) }}">Предыдущая</a>{% endif %}
+        {% if page > 1 %}<a href="{{ url_for('history', sentiment=selected, q=search, page=page-1) }}">Предыдущая</a>{% endif %}
         <span>Страница {{ page }}</span>
-        {% if rows|length == 20 %}<a href="{{ url_for('history', sentiment=selected, page=page+1) }}">Следующая</a>{% endif %}
+        {% if more %}<a href="{{ url_for('history', sentiment=selected, q=search, page=page+1) }}">Следующая</a>{% endif %}
     </div>
 </section>
 {% endblock %}

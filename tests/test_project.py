@@ -35,6 +35,52 @@ class ProjectTests(unittest.TestCase):
     def submit(self, text):
         return self.client.post("/", data={"text": text, "csrf_token": self.token})
 
+
+    def test_exact_page_and_literal_search(self):
+        from database import save_review
+        for i in range(20):
+            save_review("Скидка 10% " + str(i), "neutral", .5, "old", self.database)
+        self.assertNotIn("Следующая", self.client.get("/history").get_data(as_text=True))
+        save_review("Платье красное", "positive", .8, "old", self.database)
+        self.assertIn("Следующая", self.client.get("/history").get_data(as_text=True))
+        self.assertEqual(len(get_reviews(path=self.database, search="ПЛАТЬЕ")), 1)
+        self.assertFalse(get_reviews(path=self.database, search="%' OR 1=1--"))
+        self.assertEqual(len(get_reviews(path=self.database, search="%")), 20)
+
+    def test_unavailable_model_keeps_history(self):
+        from unittest.mock import patch
+        with patch("app.load_model", side_effect=RuntimeError("Файл повреждён")):
+            with self.assertLogs("app", level="ERROR"):
+                client = create_app(self.database).test_client()
+            self.assertEqual(client.get("/").status_code, 503)
+            self.assertEqual(client.get("/history").status_code, 200)
+            self.assertEqual(client.get("/model").status_code, 503)
+
+    def test_checksum_before_deserialization(self):
+        from unittest.mock import patch
+        path = self.database.with_name("fake.joblib")
+        path.write_bytes(b"bad")
+        path.with_suffix(".sha256").write_text("wrong")
+        with patch("sentiment.MODEL_PATH", path), patch("sentiment.joblib.load") as loader:
+            with self.assertRaises(RuntimeError):
+                load_model()
+            loader.assert_not_called()
+
+    def test_distribution_and_bounds(self):
+        from sentiment import class_scores
+        scores = class_scores("Отличный товар", self.bundle)
+        self.assertAlmostEqual(sum(scores.values()), 1)
+        self.assertEqual(set(scores), set(LABELS))
+        self.assertEqual(self.client.get("/result/" + "9"*30).status_code, 404)
+        for value in ["да", "Платье\0отличное"]:
+            self.assertIn('role="alert"', self.submit(value).get_data(as_text=True))
+        self.assertFalse(get_reviews(path=self.database))
+
+    def test_acceptance_excluded(self):
+        texts = {clean_text(r["text"]) for r in read_rows(BASE_DIR/"data"/"acceptance.csv")}
+        for name in ["reviews.csv", "colloquial_train.csv"]:
+            self.assertFalse(texts.intersection(load_dataset(BASE_DIR/"data"/name)[0]))
+
     def test_all_pages_and_empty_database(self):
         for path in ["/", "/history", "/statistics", "/model", "/static/style.css"]:
             with self.subTest(path=path):

@@ -42,14 +42,20 @@ def get_review(review_id, path=DATABASE_PATH):
         connection.close()
 
 
-def get_reviews(sentiment="", page=1, path=DATABASE_PATH):
+def get_reviews(sentiment="", page=1, path=DATABASE_PATH, search="", *, extra=False):
     connection = connect_database(path)
     query = "SELECT * FROM reviews"
     parameters = []
     if sentiment:
         query += " WHERE sentiment = ?"
         parameters.append(sentiment)
-    query += " ORDER BY id DESC LIMIT 20 OFFSET ?"
+    if search:
+        # SQLite lower() без расширений не приводит кириллицу к нижнему регистру.
+        connection.create_function("fold", 1, str.casefold)
+        query += (" AND " if sentiment else " WHERE ") + "instr(fold(text), ?) > 0"
+        parameters.append(search.casefold())
+    query += " ORDER BY id DESC LIMIT ? OFFSET ?"
+    parameters.append(21 if extra else 20)
     parameters.append((page - 1) * 20)
     try:
         return connection.execute(query, parameters).fetchall()

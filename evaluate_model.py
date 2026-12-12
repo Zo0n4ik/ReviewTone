@@ -5,12 +5,18 @@ import json
 from config import BASE_DIR, METRICS_PATH
 from sentiment import load_model
 from text_processing import clean_text
-from train_model import measure, save_predictions
+from train_model import read_rows, get_split, measure, save_predictions
 
 
 def evaluate():
     bundle = load_model()
     model = bundle["pipeline"]
+    metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    test = get_split(read_rows(BASE_DIR / "data" / "reviews.csv"), "test")
+    checked = measure(model, *test)
+    if metrics["version"] != bundle["version"] or checked["confusion_matrix"] != metrics["confusion_matrix"]:
+        raise RuntimeError("Результаты test расходятся с metrics.json")
+    print("Test:", checked["accuracy"], checked["macro_f1"])
     results = {"version": bundle["version"]}
     for name in ["user_examples", "challenge", "acceptance"]:
         path = BASE_DIR / "data" / (name + ".csv")
@@ -45,12 +51,21 @@ def evaluate():
         "",
         "Синтетические примеры не выдаются за реальные отзывы. Набор из 42 фраз и 6 фраз пользователя — открытые проверки разработки: их использовали при улучшении модели. Они не являются независимой оценкой качества.",
         "",
-        "Выбор варианта: 80% validation macro F1 + 20% accuracy открытого набора разработки. Данные test и acceptance в этот критерий не входят. Символьный вариант сравнивался со словесным; сохранён вариант с лучшим критерием: `" + metrics["model_type"] + "`.",
+        "Выбор варианта: по Macro F1 на validation. Данные test и acceptance в этот критерий не входят. Итоговая конфигурация: `" + metrics["model_type"] + "`.",
         "",
         "## Проверка на реальных отзывах",
         "",
         "Accuracy новой модели на test: **" + str(round(metrics["accuracy"] * 100, 2)) + "%**. Macro F1: " + str(round(metrics["macro_f1"], 4)) + ".",
     ]
+    report.extend(["", "|Класс|Precision|Recall|F1|Число|", "|---|---:|---:|---:|---:|"])
+    for label in metrics["labels"] + ["macro avg", "weighted avg"]:
+        row = checked["report"][label]
+        report.append(f"|{label}|{row['precision']:.4f}|{row['recall']:.4f}|{row['f1-score']:.4f}|{int(row['support'])}|")
+    report.extend(["", "Матрица ошибок. Строки содержат исходные метки, столбцы показывают прогноз.", "",
+                   "|Класс|negative|neutral|positive|","|---|---:|---:|---:|"])
+    for label, values in zip(metrics["labels"], checked["confusion_matrix"]):
+        report.append("|" + label + "|" + "|".join(map(str, values)) + "|")
+    report.append(f"\nТемпература {metrics['temperature']}. Подробности в DIAGNOSTICS.md и IMPROVEMENTS.md.")
     if "baseline_same_test" in metrics:
         baseline = metrics["baseline_same_test"]
         report.append("Accuracy старой модели на том же test: **" + str(round(baseline["accuracy"] * 100, 2)) + "%**.")
@@ -71,7 +86,7 @@ def evaluate():
     report.extend(["", "Это небольшие вручную размеченные наборы, а не доказательство такого же качества на любом разговорном отзыве.", "", "## Оставшиеся ошибки acceptance", ""])
     for error in results["acceptance"]["errors"]:
         report.append("- «" + error["text"] + "»: ожидалось `" + error["expected"] + "`, получено `" + error["predicted"] + "`.")
-    report.extend(["", "Полные ответы всех проверок лежат в `data/*_predictions.csv`. Точные метрики — в `model/metrics.json` и `model/evaluation.json`. Повторная проверка: `python evaluate_model.py`.", "", "## Ограничения", "", "Тональность зависит от контекста. Наличие мата само по себе не означает отрицательную оценку. Сарказм, сложные противопоставления и фактические описания без оценки всё ещё могут распознаваться неверно. Оценки уверенности не проходили отдельную калибровку."])
+    report.extend(["", "Полные ответы всех проверок лежат в `data/*_predictions.csv`. Точные метрики — в `model/metrics.json` и `model/evaluation.json`. Повторная проверка: `python evaluate_model.py`.", "", "## Ограничения", "", "Тональность зависит от контекста. Наличие мата само по себе не означает отрицательную оценку. Сарказм, сложные противопоставления и фактические описания без оценки всё ещё могут распознаваться неверно. Температура выбрана по log loss на validation. На других данных уверенность может быть смещена."])
     (BASE_DIR / "docs" / "MODEL_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
 
 

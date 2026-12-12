@@ -1,3 +1,4 @@
+import hashlib
 import joblib
 
 from config import MODEL_PATH
@@ -8,10 +9,20 @@ def load_model():
     if not MODEL_PATH.exists():
         raise RuntimeError("Модель не найдена. Сначала выполните: python train_model.py")
     # Загружаем только свою локальную модель, не файлы от посетителей.
-    return joblib.load(MODEL_PATH)
+    # Проверка целостности не заменяет доверие к источнику архива.
+    try:
+        expected = MODEL_PATH.with_suffix(".sha256").read_text().strip()
+        if hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest() != expected:
+            raise ValueError("Контрольная сумма не совпала")
+        bundle = joblib.load(MODEL_PATH)
+        if set(bundle["pipeline"].classes_) != {"negative", "neutral", "positive"}:
+            raise ValueError("Неизвестные классы")
+        return bundle
+    except Exception as exc:
+        raise RuntimeError("Восстановите папку model или выполните python train_model.py") from exc
 
 
-def analyze_review(text, bundle):
+def class_scores(text, bundle):
     cleaned = clean_text(text)
     if len(cleaned) < 3 or not any("а" <= letter <= "я" for letter in cleaned):
         raise ValueError("Введите содержательный отзыв на русском языке.")
@@ -25,6 +36,11 @@ def analyze_review(text, bundle):
     scores = {}
     for label, probability in zip(model.classes_, probabilities):
         scores[label] = float(probability)
+    return scores
+
+
+def analyze_review(text, bundle):
+    scores = class_scores(text, bundle)
     sentiment = max(scores, key=scores.get)
     return sentiment, scores[sentiment]
 
