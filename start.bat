@@ -1,11 +1,10 @@
 @echo off
 set PYTHONUTF8=1
 cd /d "%~dp0"
-if exist ".runtime\tools\python.exe" (
-    ".runtime\tools\python.exe" app.py
-) else if exist ".venv\Scripts\python.exe" (
-    ".venv\Scripts\python.exe" app.py
-) else (
-    echo Install Python and dependencies first. See README.md.
+if not exist .venv\Scripts\python.exe (
+ py -3.13 -m venv .venv
+ if errorlevel 1 exit /b 1
+ .venv\Scripts\python.exe -m pip install -r requirements.txt
+ if errorlevel 1 exit /b 1
 )
-pause
+.venv\Scripts\python.exe run.py %*

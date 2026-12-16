@@ -1,0 +1,19 @@
+/* Canonical implementation tokens. Import before component CSS. */
+:root {
+  color-scheme: light;
+  --canvas:#f6f7f9; --surface:#fff; --surface-alt:#f9fafc;
+  --ink:#171b28; --muted:#667085; --line:#dce1ea; --line-strong:#c5cbd6;
+  --accent:#5145e5; --accent-hover:#4136c9; --accent-soft:#eeecff;
+  --positive:#17834e; --positive-soft:#e7f7ee;
+  --neutral:#617184; --neutral-soft:#eef1f5;
+  --negative:#c94050; --negative-soft:#fdecef;
+  --warning:#946113; --warning-soft:#fff3db;
+  --focus:#6557ed;
+  --radius-xs:6px; --radius-sm:8px; --radius:12px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+  --sidebar:232px; --drawer:400px; --header-height:76px;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --text-xs:12px; --text-sm:13px; --text-base:14px; --text-lg:16px;
+  --heading-sm:18px; --heading:28px; --number:30px;
+}

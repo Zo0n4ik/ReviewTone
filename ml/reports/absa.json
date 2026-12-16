@@ -1,0 +1,1200 @@
+{
+  "n": 20,
+  "precision": 0.9555555555555556,
+  "recall": 0.6615384615384615,
+  "extraction_f1": 0.7818181818181817,
+  "polarity_accuracy": 0.3953488372093023,
+  "matched_pairs": 43,
+  "correct_polarity_pairs": 17,
+  "tp": 43,
+  "fp": 2,
+  "fn": 22,
+  "all_spans_valid": true,
+  "annotation_sha256": "c58d33caa54907189b6a762549d5353967e3fcae0445aa885ad4e2a0203ff756",
+  "rules_sha256": "24b3c8651eea3ea6a0b224ee1341ea1bfd5d1cb7e5515d7251ee1dd43b99d4e7",
+  "scope": "Диагностические 20 реальных отзывов RuReviews, размеченные агентом-разработчиком. Единственный разметчик; независимость и межэкспертное согласие не установлены. Правила могли учитывать прочитанные примеры. Это не внешняя оценка качества.",
+  "details": [
+    {
+      "id": 0,
+      "expected": [
+        {
+          "aspect_key": "size",
+          "label": "negative",
+          "evidence": "маломерки",
+          "start": 6,
+          "end": 15
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "для \r\n коротышек",
+          "start": 16,
+          "end": 32
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "negative",
+          "evidence": "брюки маломерки для \r\n коротышек",
+          "start": 0,
+          "end": 32,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "expected": [
+        {
+          "aspect_key": "appearance",
+          "label": "positive",
+          "evidence": "очень красивое",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "aspect_key": "delivery",
+          "label": "positive",
+          "evidence": "быстрая доставка",
+          "start": 16,
+          "end": 32
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "appearance",
+          "name": "Внешний вид",
+          "label": "positive",
+          "evidence": "очень красивое",
+          "start": 0,
+          "end": 14,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "positive",
+          "evidence": "быстрая доставка",
+          "start": 16,
+          "end": 32,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "expected": [
+        {
+          "aspect_key": "appearance",
+          "label": "positive",
+          "evidence": "фасон, действительно, удачный",
+          "start": 60,
+          "end": 89
+        },
+        {
+          "aspect_key": "sewing",
+          "label": "negative",
+          "evidence": "все подшитые края абсолютно кривые",
+          "start": 173,
+          "end": 207
+        },
+        {
+          "aspect_key": "material",
+          "label": "negative",
+          "evidence": "глупо ожидать высокого качества",
+          "start": 334,
+          "end": 365
+        },
+        {
+          "aspect_key": "comfort",
+          "label": "negative",
+          "evidence": "в любом случае должна быть носибельной) а это -только на мусорку",
+          "start": 375,
+          "end": 439
+        },
+        {
+          "aspect_key": "service",
+          "label": "positive",
+          "evidence": "приняли решение вернуть деньги",
+          "start": 457,
+          "end": 487
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "все скроено с учетом минимального расхода ткани",
+          "start": 117,
+          "end": 164,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "глупо ожидать высокого качества",
+          "start": 334,
+          "end": 365,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "price",
+          "name": "Цена",
+          "label": "neutral",
+          "evidence": "приняли решение вернуть деньги",
+          "start": 457,
+          "end": 487,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "expected": [
+        {
+          "aspect_key": "delivery",
+          "label": "negative",
+          "evidence": "Заказ не пришёл",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "aspect_key": "service",
+          "label": "negative",
+          "evidence": "Деньги не вернули",
+          "start": 16,
+          "end": 33
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "price",
+          "name": "Цена",
+          "label": "neutral",
+          "evidence": "Деньги не вернули",
+          "start": 16,
+          "end": 33,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "neutral",
+          "evidence": "Продавец три месяца морочил голову так не чего и не получила",
+          "start": 35,
+          "end": 95,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "Продавец три месяца морочил голову так не чего и не получила",
+          "start": 35,
+          "end": 95,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "expected": [
+        {
+          "aspect_key": "price",
+          "label": "negative",
+          "evidence": "Своих денег не стоит",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "aspect_key": "sewing",
+          "label": "negative",
+          "evidence": "Повсюду торчат нитки",
+          "start": 22,
+          "end": 42
+        },
+        {
+          "aspect_key": "size",
+          "label": "negative",
+          "evidence": "Размер Л на наш С",
+          "start": 76,
+          "end": 93
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "впритык",
+          "start": 141,
+          "end": 148
+        },
+        {
+          "aspect_key": "comfort",
+          "label": "negative",
+          "evidence": "неудобно",
+          "start": 161,
+          "end": 169
+        },
+        {
+          "aspect_key": "defects",
+          "label": "negative",
+          "evidence": "Присутствуют пятнышки",
+          "start": 171,
+          "end": 192
+        },
+        {
+          "aspect_key": "appearance",
+          "label": "negative",
+          "evidence": "На маске надпись кривая",
+          "start": 194,
+          "end": 217
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "sewing",
+          "name": "Пошив",
+          "label": "neutral",
+          "evidence": "Повсюду торчат нитки",
+          "start": 22,
+          "end": 42,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "Размер Л на наш С сидит так",
+          "start": 76,
+          "end": 103,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "fit",
+          "name": "Посадка",
+          "label": "neutral",
+          "evidence": "Размер Л на наш С сидит так",
+          "start": 76,
+          "end": 103,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "comfort",
+          "name": "Комфорт",
+          "label": "negative",
+          "evidence": "не секси и неудобно",
+          "start": 150,
+          "end": 169,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "expected": [
+        {
+          "aspect_key": "delivery",
+          "label": "negative",
+          "evidence": "транспортировка прекращена",
+          "start": 73,
+          "end": 99
+        },
+        {
+          "aspect_key": "service",
+          "label": "negative",
+          "evidence": "продавец - товара нет",
+          "start": 297,
+          "end": 318
+        },
+        {
+          "aspect_key": "material",
+          "label": "negative",
+          "evidence": "не хлопок",
+          "start": 460,
+          "end": 469
+        },
+        {
+          "aspect_key": "description",
+          "label": "negative",
+          "evidence": "в описании хлопок,врёт",
+          "start": 471,
+          "end": 493
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "на мой вопрос продавцу что это",
+          "start": 102,
+          "end": 132,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "продавец продлил срок и предложил товар выслать снова",
+          "start": 217,
+          "end": 270,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "через время продавец - товара нет",
+          "start": 285,
+          "end": 318,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "я открыла спорт на возврат денег",
+          "start": 356,
+          "end": 388,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "neutral",
+          "evidence": "через 2 дня на почте получила",
+          "start": 399,
+          "end": 428,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "не хлопок",
+          "start": 460,
+          "end": 469,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "в описании хлопок",
+          "start": 471,
+          "end": 488,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "description",
+          "name": "Описание",
+          "label": "neutral",
+          "evidence": "в описании хлопок",
+          "start": 471,
+          "end": 488,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "это полиэфирная ткань",
+          "start": 495,
+          "end": 516,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "синтетика",
+          "start": 517,
+          "end": 526,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "они все хлопок",
+          "start": 581,
+          "end": 595,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "expected": [
+        {
+          "aspect_key": "size",
+          "label": "negative",
+          "evidence": "на размер 48-50 и размер груди3,уже дискомфорт",
+          "start": 0,
+          "end": 46
+        },
+        {
+          "aspect_key": "comfort",
+          "label": "negative",
+          "evidence": "немного жмёт в груди",
+          "start": 48,
+          "end": 68
+        },
+        {
+          "aspect_key": "material",
+          "label": "positive",
+          "evidence": "Товар не плохой",
+          "start": 128,
+          "end": 143
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "на размер 48-50 и размер груди3",
+          "start": 0,
+          "end": 31,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "expected": [
+        {
+          "aspect_key": "comfort",
+          "label": "negative",
+          "evidence": "ужасный селёдочный запах",
+          "start": 27,
+          "end": 51
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": 8,
+      "expected": [
+        {
+          "aspect_key": "packaging",
+          "label": "neutral",
+          "evidence": "упакованы в пластиковый пакетик",
+          "start": 11,
+          "end": 42
+        },
+        {
+          "aspect_key": "material",
+          "label": "positive",
+          "evidence": "Качество хорошее",
+          "start": 44,
+          "end": 60
+        },
+        {
+          "aspect_key": "appearance",
+          "label": "positive",
+          "evidence": "рисунок симпатичный",
+          "start": 62,
+          "end": 81
+        },
+        {
+          "aspect_key": "comfort",
+          "label": "positive",
+          "evidence": "на ощупь приятные",
+          "start": 83,
+          "end": 100
+        },
+        {
+          "aspect_key": "comfort",
+          "label": "negative",
+          "evidence": "резинки довольно жесткие и впиваются в ноги",
+          "start": 147,
+          "end": 190
+        },
+        {
+          "aspect_key": "size",
+          "label": "positive",
+          "evidence": "взяла размер L, подошел",
+          "start": 251,
+          "end": 274
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "packaging",
+          "name": "Упаковка",
+          "label": "neutral",
+          "evidence": "Трусы были упакованы в пластиковый пакетик",
+          "start": 0,
+          "end": 42,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "positive",
+          "evidence": "Качество хорошее",
+          "start": 44,
+          "end": 60,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "На объем бедер 92см взяла размер L",
+          "start": 231,
+          "end": 265,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "expected": [
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "рукава короткие и широкие",
+          "start": 8,
+          "end": 33
+        },
+        {
+          "aspect_key": "material",
+          "label": "negative",
+          "evidence": "ткань после стирки сказалась",
+          "start": 35,
+          "end": 63
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "fit",
+          "name": "Посадка",
+          "label": "negative",
+          "evidence": "рукава короткие и широкие",
+          "start": 8,
+          "end": 33,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "ткань после стирки сказалась",
+          "start": 35,
+          "end": 63,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "expected": [
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "Модель вообще не подошла",
+          "start": 46,
+          "end": 70
+        },
+        {
+          "aspect_key": "fit",
+          "label": "positive",
+          "evidence": "В талии отлично",
+          "start": 98,
+          "end": 113
+        },
+        {
+          "aspect_key": "appearance",
+          "label": "negative",
+          "evidence": "шорты очень некрасиво болтаются",
+          "start": 115,
+          "end": 146
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "fit",
+          "name": "Посадка",
+          "label": "positive",
+          "evidence": "Очень удивлена отзывами об идеальной посадке",
+          "start": 0,
+          "end": 44,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "appearance",
+          "name": "Внешний вид",
+          "label": "positive",
+          "evidence": "шорты очень некрасиво болтаются",
+          "start": 115,
+          "end": 146,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "expected": [
+        {
+          "aspect_key": "description",
+          "label": "positive",
+          "evidence": "как на картинке",
+          "start": 15,
+          "end": 30
+        },
+        {
+          "aspect_key": "delivery",
+          "label": "positive",
+          "evidence": "очень быстая доставка",
+          "start": 34,
+          "end": 55
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "description",
+          "name": "Описание",
+          "label": "neutral",
+          "evidence": "как на картинке",
+          "start": 15,
+          "end": 30,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "neutral",
+          "evidence": "и очень быстая доставка",
+          "start": 32,
+          "end": 55,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "expected": [
+        {
+          "aspect_key": "size",
+          "label": "neutral",
+          "evidence": "4хл на 52 размер",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "как сидит не понравилась",
+          "start": 59,
+          "end": 83
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "4хл на 52 размер",
+          "start": 0,
+          "end": 16,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "fit",
+          "name": "Посадка",
+          "label": "neutral",
+          "evidence": "о сильно борит( как сидит не понравилась",
+          "start": 43,
+          "end": 83,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "expected": [
+        {
+          "aspect_key": "fit",
+          "label": "positive",
+          "evidence": "сели хорошо",
+          "start": 41,
+          "end": 52
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "в икрах узковаты и чуть коротковаты",
+          "start": 57,
+          "end": 92
+        },
+        {
+          "aspect_key": "material",
+          "label": "positive",
+          "evidence": "Качество конечно отличное",
+          "start": 94,
+          "end": 119
+        },
+        {
+          "aspect_key": "service",
+          "label": "positive",
+          "evidence": "Продавец положил подарок",
+          "start": 138,
+          "end": 162
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "positive",
+          "evidence": "Качество конечно отличное",
+          "start": 94,
+          "end": 119,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "на зиму самое то)Продавец положил подарок: носочки и резинку",
+          "start": 121,
+          "end": 181,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "expected": [
+        {
+          "aspect_key": "delivery",
+          "label": "positive",
+          "evidence": "быструю доставку",
+          "start": 25,
+          "end": 41
+        },
+        {
+          "aspect_key": "material",
+          "label": "negative",
+          "evidence": "Качество не очень наполнитель комками",
+          "start": 43,
+          "end": 80
+        },
+        {
+          "aspect_key": "size",
+          "label": "negative",
+          "evidence": "Размер вообще что то с чем то",
+          "start": 82,
+          "end": 111
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "короткие рукава узко в плечах",
+          "start": 301,
+          "end": 330
+        },
+        {
+          "aspect_key": "service",
+          "label": "negative",
+          "evidence": "уверял что М",
+          "start": 199,
+          "end": 211
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "positive",
+          "evidence": "Ставлю 5 звёзд только за быструю доставку",
+          "start": 0,
+          "end": 41,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "neutral",
+          "evidence": "Качество не очень наполнитель комками",
+          "start": 43,
+          "end": 80,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "Размер вообще что то с чем то(((( Спрашивала у продавца какой размер подойдёт на мои параметры 84*64*89 и рос\r\nт 168",
+          "start": 82,
+          "end": 198,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "Размер вообще что то с чем то(((( Спрашивала у продавца какой размер подойдёт на мои параметры 84*64*89 и рос\r\nт 168",
+          "start": 82,
+          "end": 198,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "fit",
+          "name": "Посадка",
+          "label": "negative",
+          "evidence": "короткие рукава узко в плечах даже на майку(хотя я худенькая) кстати на плечах вообще нет наполнителя",
+          "start": 301,
+          "end": 402,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "positive",
+          "evidence": "Вобщем размер L подошёл дочери",
+          "start": 404,
+          "end": 434,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "expected": [
+        {
+          "aspect_key": "delivery",
+          "label": "negative",
+          "evidence": "ОЧЕНЬ ДОЛГАЯ ДОСТАВКА",
+          "start": 0,
+          "end": 21
+        },
+        {
+          "aspect_key": "defects",
+          "label": "negative",
+          "evidence": "ОТОРВАНО БЫЛО 3 ПУГОВИЦЫ",
+          "start": 63,
+          "end": 87
+        },
+        {
+          "aspect_key": "material",
+          "label": "positive",
+          "evidence": "КАЧЕСТВО ПЛАТЬЯ ХОРОШЕЕ",
+          "start": 89,
+          "end": 112
+        },
+        {
+          "aspect_key": "description",
+          "label": "positive",
+          "evidence": "СООТВЕТСТВУЕТ ОПИСАНИЮ",
+          "start": 114,
+          "end": 136
+        },
+        {
+          "aspect_key": "size",
+          "label": "negative",
+          "evidence": "ОКАЗАЛОСЬ ЧУТЬ ШИРОКОАВАТО",
+          "start": 165,
+          "end": 191
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "negative",
+          "evidence": "ОЧЕНЬ ДОЛГАЯ ДОСТАВКА",
+          "start": 0,
+          "end": 21,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "positive",
+          "evidence": "КАЧЕСТВО ПЛАТЬЯ ХОРОШЕЕ",
+          "start": 89,
+          "end": 112,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "description",
+          "name": "Описание",
+          "label": "neutral",
+          "evidence": "СООТВЕТСТВУЕТ ОПИСАНИЮ",
+          "start": 114,
+          "end": 136,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "НА 46РАЗМЕР ЗАКАЗЫВАЛА ХХL ОКАЗАЛОСЬ ЧУТЬ ШИРОКОАВАТО",
+          "start": 138,
+          "end": 191,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "expected": [
+        {
+          "aspect_key": "material",
+          "label": "negative",
+          "evidence": "просвечивается",
+          "start": 41,
+          "end": 55
+        },
+        {
+          "aspect_key": "size",
+          "label": "positive",
+          "evidence": "размер подошёл",
+          "start": 59,
+          "end": 73
+        },
+        {
+          "aspect_key": "appearance",
+          "label": "positive",
+          "evidence": "смотрится шикарно",
+          "start": 91,
+          "end": 108
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "positive",
+          "evidence": "и размер подошёл",
+          "start": 57,
+          "end": 73,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "expected": [
+        {
+          "aspect_key": "fit",
+          "label": "positive",
+          "evidence": "село хорошо",
+          "start": 41,
+          "end": 52
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "немного плющит грудь",
+          "start": 91,
+          "end": 111
+        },
+        {
+          "aspect_key": "appearance",
+          "label": "positive",
+          "evidence": "оно такое красивое",
+          "start": 148,
+          "end": 166
+        },
+        {
+          "aspect_key": "material",
+          "label": "neutral",
+          "evidence": "поролон тоненький",
+          "start": 129,
+          "end": 146
+        },
+        {
+          "aspect_key": "delivery",
+          "label": "neutral",
+          "evidence": "доставка 14 дней",
+          "start": 230,
+          "end": 246
+        },
+        {
+          "aspect_key": "service",
+          "label": "positive",
+          "evidence": "продавец молодец",
+          "start": 280,
+          "end": 296
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "appearance",
+          "name": "Внешний вид",
+          "label": "positive",
+          "evidence": "оно такое красивое",
+          "start": 148,
+          "end": 166,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "delivery",
+          "name": "Доставка",
+          "label": "neutral",
+          "evidence": "доставка 14 дней в ярославль",
+          "start": 230,
+          "end": 258,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "service",
+          "name": "Обслуживание",
+          "label": "neutral",
+          "evidence": "продавец молодец",
+          "start": 280,
+          "end": 296,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "expected": [
+        {
+          "aspect_key": "size",
+          "label": "negative",
+          "evidence": "не соответствует заявленному размеру",
+          "start": 0,
+          "end": 36
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "чашка очень маленькая",
+          "start": 71,
+          "end": 92
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "negative",
+          "evidence": "не соответствует заявленному размеру",
+          "start": 0,
+          "end": 36,
+          "method": "rules-1",
+          "needs_review": false
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "размер 70C",
+          "start": 38,
+          "end": 48,
+          "method": "rules-1",
+          "needs_review": true
+        },
+        {
+          "aspect_key": "size",
+          "name": "Размер",
+          "label": "neutral",
+          "evidence": "чем в стандартном размере 70С",
+          "start": 130,
+          "end": 159,
+          "method": "rules-1",
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "expected": [
+        {
+          "aspect_key": "material",
+          "label": "positive",
+          "evidence": "Материал приятный к телу",
+          "start": 26,
+          "end": 50
+        },
+        {
+          "aspect_key": "fit",
+          "label": "negative",
+          "evidence": "Ворот немного широковат",
+          "start": 52,
+          "end": 75
+        },
+        {
+          "aspect_key": "size",
+          "label": "neutral",
+          "evidence": "На 56р-р 5 XL свободно",
+          "start": 77,
+          "end": 99
+        }
+      ],
+      "predicted": [
+        {
+          "aspect_key": "material",
+          "name": "Материал",
+          "label": "positive",
+          "evidence": "Материал приятный к телу",
+          "start": 26,
+          "end": 50,
+          "method": "rules-1",
+          "needs_review": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,17 @@
-name: Python tests
+name: Tests
 on: [push, pull_request]
 jobs:
-  tests:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-          cache: pip
-      - run: python -m pip install -r requirements-lock.txt
-      - run: python -m unittest discover -s tests -v
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests/test_app.py tests/test_agro.py

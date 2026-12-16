@@ -1,0 +1,369 @@
+{
+  "browser": "160.0.8195.19",
+  "viewports": [
+    {
+      "page": "overview",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "import",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reviews",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "products",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "issues",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "recommendations",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reports",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "ml-lab",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "settings",
+      "width": 1672,
+      "height": 941,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "overview",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "import",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reviews",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "products",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "issues",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "recommendations",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reports",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "ml-lab",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "settings",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "overview",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "import",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reviews",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "products",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "issues",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "recommendations",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reports",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "ml-lab",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "settings",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "overview",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "import",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reviews",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "products",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "issues",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "recommendations",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reports",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "ml-lab",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "settings",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "overview",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "import",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reviews",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "products",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "issues",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "recommendations",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "reports",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "ml-lab",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    },
+    {
+      "page": "settings",
+      "width": 320,
+      "height": 800,
+      "status": 200,
+      "overflow": 0,
+      "pass_check": true
+    }
+  ],
+  "js_errors": [],
+  "external_requests": [],
+  "interactions": "passed",
+  "offline_local_resources": "passed"
+}

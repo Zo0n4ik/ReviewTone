@@ -1,0 +1,21 @@
+The dataset (filtered.csv and any derived data files) in this repository is
+licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0).
+
+You are free to:
+  - Share — copy and redistribute the dataset in any medium or format
+  - Adapt — remix, transform, and build upon the dataset
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to this
+    license, and indicate if changes were made.
+  - NonCommercial — You may not use the dataset for commercial purposes.
+  - ShareAlike — If you remix, transform, or build upon the dataset, you
+    must distribute your contributions under the same license as the
+    original.
+
+Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+This license applies to the dataset only. The collection and analysis code
+in this repository (collector.py, config.py, analyze_dataset.py) is licensed
+separately under MIT — see LICENSE.

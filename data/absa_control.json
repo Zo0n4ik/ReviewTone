@@ -1,0 +1,645 @@
+[
+  {
+    "id": 0,
+    "text": "брюки маломерки для \r\n коротышек",
+    "aspects": [
+      {
+        "aspect_key": "size",
+        "label": "negative",
+        "evidence": "маломерки",
+        "start": 6,
+        "end": 15
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "для \r\n коротышек",
+        "start": 16,
+        "end": 32
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 1,
+    "text": "очень красивое ,быстрая доставка",
+    "aspects": [
+      {
+        "aspect_key": "appearance",
+        "label": "positive",
+        "evidence": "очень красивое",
+        "start": 0,
+        "end": 14
+      },
+      {
+        "aspect_key": "delivery",
+        "label": "positive",
+        "evidence": "быстрая доставка",
+        "start": 16,
+        "end": 32
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 2,
+    "text": "Я не знаю почему все так восхищаются этой блузкой, правда ) фасон, действительно, удачный, но исполнение: во-первых, все скроено с учетом минимального расхода ткани, отсюда все подшитые края абсолютно кривые, разгладить это невозможно, в некоторых местах просто застрочено так, что получается \"кудрявый\" край, за 400 рублей, конечно, глупо ожидать высокого качества, но вещь в любом случае должна быть носибельной) а это -только на мусорку (( создала спор, приняли решение вернуть деньги. ",
+    "aspects": [
+      {
+        "aspect_key": "appearance",
+        "label": "positive",
+        "evidence": "фасон, действительно, удачный",
+        "start": 60,
+        "end": 89
+      },
+      {
+        "aspect_key": "sewing",
+        "label": "negative",
+        "evidence": "все подшитые края абсолютно кривые",
+        "start": 173,
+        "end": 207
+      },
+      {
+        "aspect_key": "material",
+        "label": "negative",
+        "evidence": "глупо ожидать высокого качества",
+        "start": 334,
+        "end": 365
+      },
+      {
+        "aspect_key": "comfort",
+        "label": "negative",
+        "evidence": "в любом случае должна быть носибельной) а это -только на мусорку",
+        "start": 375,
+        "end": 439
+      },
+      {
+        "aspect_key": "service",
+        "label": "positive",
+        "evidence": "приняли решение вернуть деньги",
+        "start": 457,
+        "end": 487
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 3,
+    "text": "Заказ не пришёл.Деньги не вернули! Продавец три месяца морочил голову так не чего и не получила.Не рекомендую!!",
+    "aspects": [
+      {
+        "aspect_key": "delivery",
+        "label": "negative",
+        "evidence": "Заказ не пришёл",
+        "start": 0,
+        "end": 15
+      },
+      {
+        "aspect_key": "service",
+        "label": "negative",
+        "evidence": "Деньги не вернули",
+        "start": 16,
+        "end": 33
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 4,
+    "text": "Своих денег не стоит. Повсюду торчат нитки, глаза на топе на разном уровне. Размер Л на наш С сидит так, что ни миллиметра больше в штанине: впритык, не секси и неудобно. Присутствуют пятнышки. На маске надпись кривая какая-то. ",
+    "aspects": [
+      {
+        "aspect_key": "price",
+        "label": "negative",
+        "evidence": "Своих денег не стоит",
+        "start": 0,
+        "end": 20
+      },
+      {
+        "aspect_key": "sewing",
+        "label": "negative",
+        "evidence": "Повсюду торчат нитки",
+        "start": 22,
+        "end": 42
+      },
+      {
+        "aspect_key": "size",
+        "label": "negative",
+        "evidence": "Размер Л на наш С",
+        "start": 76,
+        "end": 93
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "впритык",
+        "start": 141,
+        "end": 148
+      },
+      {
+        "aspect_key": "comfort",
+        "label": "negative",
+        "evidence": "неудобно",
+        "start": 161,
+        "end": 169
+      },
+      {
+        "aspect_key": "defects",
+        "label": "negative",
+        "evidence": "Присутствуют пятнышки",
+        "start": 171,
+        "end": 192
+      },
+      {
+        "aspect_key": "appearance",
+        "label": "negative",
+        "evidence": "На маске надпись кривая",
+        "start": 194,
+        "end": 217
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 5,
+    "text": "не понравилось все: товар отгружен и трек отслеживался,но через неделю \" транспортировка прекращена\", на мой вопрос продавцу что это? ответ- большая нагрузка на транспортную компанию.мне не легче- жду.срок закончился,продавец продлил срок и предложил товар выслать снова,я согласилась,через время продавец - товара нет.хотя на торговой площадке товар есть,я открыла спорт на возврат денег, надоело! через 2 дня на почте получила,трек не тот.сама рубашка говно,не хлопок! в описании хлопок,врёт! это полиэфирная ткань,синтетика.тонкая,подделка! рубашки заявленной фирмы беру 2 года,они все хлопок,эта подделка!!! не рекомендую!!",
+    "aspects": [
+      {
+        "aspect_key": "delivery",
+        "label": "negative",
+        "evidence": "транспортировка прекращена",
+        "start": 73,
+        "end": 99
+      },
+      {
+        "aspect_key": "service",
+        "label": "negative",
+        "evidence": "продавец - товара нет",
+        "start": 297,
+        "end": 318
+      },
+      {
+        "aspect_key": "material",
+        "label": "negative",
+        "evidence": "не хлопок",
+        "start": 460,
+        "end": 469
+      },
+      {
+        "aspect_key": "description",
+        "label": "negative",
+        "evidence": "в описании хлопок,врёт",
+        "start": 471,
+        "end": 493
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 6,
+    "text": "на размер 48-50 и размер груди3,уже дискомфорт, немного жмёт в груди и особо толстую кофту не подьоденешь.Но все равно спасибо! Товар не плохой!",
+    "aspects": [
+      {
+        "aspect_key": "size",
+        "label": "negative",
+        "evidence": "на размер 48-50 и размер груди3,уже дискомфорт",
+        "start": 0,
+        "end": 46
+      },
+      {
+        "aspect_key": "comfort",
+        "label": "negative",
+        "evidence": "немного жмёт в груди",
+        "start": 48,
+        "end": 68
+      },
+      {
+        "aspect_key": "material",
+        "label": "positive",
+        "evidence": "Товар не плохой",
+        "start": 128,
+        "end": 143
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 7,
+    "text": "Когда одеваешь штаны стоит ужасный селёдочный запах",
+    "aspects": [
+      {
+        "aspect_key": "comfort",
+        "label": "negative",
+        "evidence": "ужасный селёдочный запах",
+        "start": 27,
+        "end": 51
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 8,
+    "text": "Трусы были упакованы в пластиковый пакетик. Качество хорошее, рисунок симпатичный, на ощупь приятные, тянутся хорошо. Единственное, что нижние две резинки довольно жесткие и впиваются в ноги, но не сильно, думаю растянуться потом. На объем бедер 92см взяла размер L, подошел. Можно заказывать, рекомендую. ",
+    "aspects": [
+      {
+        "aspect_key": "packaging",
+        "label": "neutral",
+        "evidence": "упакованы в пластиковый пакетик",
+        "start": 11,
+        "end": 42
+      },
+      {
+        "aspect_key": "material",
+        "label": "positive",
+        "evidence": "Качество хорошее",
+        "start": 44,
+        "end": 60
+      },
+      {
+        "aspect_key": "appearance",
+        "label": "positive",
+        "evidence": "рисунок симпатичный",
+        "start": 62,
+        "end": 81
+      },
+      {
+        "aspect_key": "comfort",
+        "label": "positive",
+        "evidence": "на ощупь приятные",
+        "start": 83,
+        "end": 100
+      },
+      {
+        "aspect_key": "comfort",
+        "label": "negative",
+        "evidence": "резинки довольно жесткие и впиваются в ноги",
+        "start": 147,
+        "end": 190
+      },
+      {
+        "aspect_key": "size",
+        "label": "positive",
+        "evidence": "взяла размер L, подошел",
+        "start": 251,
+        "end": 274
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 9,
+    "text": "аренда. рукава короткие и широкие. ткань после стирки сказалась",
+    "aspects": [
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "рукава короткие и широкие",
+        "start": 8,
+        "end": 33
+      },
+      {
+        "aspect_key": "material",
+        "label": "negative",
+        "evidence": "ткань после стирки сказалась",
+        "start": 35,
+        "end": 63
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 10,
+    "text": "Очень удивлена отзывами об идеальной посадке. Модель вообще не подошла, на очень странную фигуру. В талии отлично, шорты очень некрасиво болтаются. ",
+    "aspects": [
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "Модель вообще не подошла",
+        "start": 46,
+        "end": 70
+      },
+      {
+        "aspect_key": "fit",
+        "label": "positive",
+        "evidence": "В талии отлично",
+        "start": 98,
+        "end": 113
+      },
+      {
+        "aspect_key": "appearance",
+        "label": "negative",
+        "evidence": "шорты очень некрасиво болтаются",
+        "start": 115,
+        "end": 146
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 11,
+    "text": "славная шапка! как на картинке! и очень быстая доставка!",
+    "aspects": [
+      {
+        "aspect_key": "description",
+        "label": "positive",
+        "evidence": "как на картинке",
+        "start": 15,
+        "end": 30
+      },
+      {
+        "aspect_key": "delivery",
+        "label": "positive",
+        "evidence": "очень быстая доставка",
+        "start": 34,
+        "end": 55
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 12,
+    "text": "4хл на 52 размер. можно и на 54 натянуть, но сильно борит( как сидит не понравилась.",
+    "aspects": [
+      {
+        "aspect_key": "size",
+        "label": "neutral",
+        "evidence": "4хл на 52 размер",
+        "start": 0,
+        "end": 16
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "как сидит не понравилась",
+        "start": 59,
+        "end": 83
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 13,
+    "text": "На параметры ОБ 93,ОТ 70. при росте 166. сели хорошо, но в икрах узковаты и чуть коротковаты. Качество конечно отличное, на зиму самое то)Продавец положил подарок: носочки и резинку. В целом заказом довольна. Спасибо)",
+    "aspects": [
+      {
+        "aspect_key": "fit",
+        "label": "positive",
+        "evidence": "сели хорошо",
+        "start": 41,
+        "end": 52
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "в икрах узковаты и чуть коротковаты",
+        "start": 57,
+        "end": 92
+      },
+      {
+        "aspect_key": "material",
+        "label": "positive",
+        "evidence": "Качество конечно отличное",
+        "start": 94,
+        "end": 119
+      },
+      {
+        "aspect_key": "service",
+        "label": "positive",
+        "evidence": "Продавец положил подарок",
+        "start": 138,
+        "end": 162
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 14,
+    "text": "Ставлю 5 звёзд только за быструю доставку. Качество не очень наполнитель комками. Размер вообще что то с чем то(((( Спрашивала у продавца какой размер подойдёт на мои параметры 84*64*89 и рос\r\nт 168,уверял что М, я перестраховалась и взяла L, но даже L на рост 168 оказался коротким,талия под грудью, короткие рукава узко в плечах даже на майку(хотя я худенькая) кстати на плечах вообще нет наполнителя. Вобщем размер L подошёл дочери ,12 лет ,рост 150.",
+    "aspects": [
+      {
+        "aspect_key": "delivery",
+        "label": "positive",
+        "evidence": "быструю доставку",
+        "start": 25,
+        "end": 41
+      },
+      {
+        "aspect_key": "material",
+        "label": "negative",
+        "evidence": "Качество не очень наполнитель комками",
+        "start": 43,
+        "end": 80
+      },
+      {
+        "aspect_key": "size",
+        "label": "negative",
+        "evidence": "Размер вообще что то с чем то",
+        "start": 82,
+        "end": 111
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "короткие рукава узко в плечах",
+        "start": 301,
+        "end": 330
+      },
+      {
+        "aspect_key": "service",
+        "label": "negative",
+        "evidence": "уверял что М",
+        "start": 199,
+        "end": 211
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 15,
+    "text": "ОЧЕНЬ ДОЛГАЯ ДОСТАВКА. ТРЕК НЕ ОТСЛЕЖИВАЛСЯ. ПО ПРИХОДУ ПЛАТЬЯ ОТОРВАНО БЫЛО 3 ПУГОВИЦЫ. КАЧЕСТВО ПЛАТЬЯ ХОРОШЕЕ, СООТВЕТСТВУЕТ ОПИСАНИЮ. НА 46РАЗМЕР ЗАКАЗЫВАЛА ХХL ОКАЗАЛОСЬ ЧУТЬ ШИРОКОАВАТО.",
+    "aspects": [
+      {
+        "aspect_key": "delivery",
+        "label": "negative",
+        "evidence": "ОЧЕНЬ ДОЛГАЯ ДОСТАВКА",
+        "start": 0,
+        "end": 21
+      },
+      {
+        "aspect_key": "defects",
+        "label": "negative",
+        "evidence": "ОТОРВАНО БЫЛО 3 ПУГОВИЦЫ",
+        "start": 63,
+        "end": 87
+      },
+      {
+        "aspect_key": "material",
+        "label": "positive",
+        "evidence": "КАЧЕСТВО ПЛАТЬЯ ХОРОШЕЕ",
+        "start": 89,
+        "end": 112
+      },
+      {
+        "aspect_key": "description",
+        "label": "positive",
+        "evidence": "СООТВЕТСТВУЕТ ОПИСАНИЮ",
+        "start": 114,
+        "end": 136
+      },
+      {
+        "aspect_key": "size",
+        "label": "negative",
+        "evidence": "ОКАЗАЛОСЬ ЧУТЬ ШИРОКОАВАТО",
+        "start": 165,
+        "end": 191
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 16,
+    "text": "Рубашка очень понравилась,  плохо то что просвечивается, и размер подошёл, в одетом виде,  смотрится шикарно",
+    "aspects": [
+      {
+        "aspect_key": "material",
+        "label": "negative",
+        "evidence": "просвечивается",
+        "start": 41,
+        "end": 55
+      },
+      {
+        "aspect_key": "size",
+        "label": "positive",
+        "evidence": "размер подошёл",
+        "start": 59,
+        "end": 73
+      },
+      {
+        "aspect_key": "appearance",
+        "label": "positive",
+        "evidence": "смотрится шикарно",
+        "start": 91,
+        "end": 108
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 17,
+    "text": "белье супер! на рос 75 В заказала 38/85с село хорошо, именно хорошо , а не идеально бюстик немного плющит грудь, но не критично, поролон тоненький, оно такое красивое!!!!! трусики прислали xl на бедра 101сели норм, не потеряешь . доставка 14 дней в ярославль.буду заказывать еще. продавец молодец!!!!!!",
+    "aspects": [
+      {
+        "aspect_key": "fit",
+        "label": "positive",
+        "evidence": "село хорошо",
+        "start": 41,
+        "end": 52
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "немного плющит грудь",
+        "start": 91,
+        "end": 111
+      },
+      {
+        "aspect_key": "appearance",
+        "label": "positive",
+        "evidence": "оно такое красивое",
+        "start": 148,
+        "end": 166
+      },
+      {
+        "aspect_key": "material",
+        "label": "neutral",
+        "evidence": "поролон тоненький",
+        "start": 129,
+        "end": 146
+      },
+      {
+        "aspect_key": "delivery",
+        "label": "neutral",
+        "evidence": "доставка 14 дней",
+        "start": 230,
+        "end": 246
+      },
+      {
+        "aspect_key": "service",
+        "label": "positive",
+        "evidence": "продавец молодец",
+        "start": 280,
+        "end": 296
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 18,
+    "text": "не соответствует заявленному размеру. размер 70C, в объеме норм, а вот чашка очень маленькая, как в 70А. Косточка на 1 см короче, чем в стандартном размере 70С.",
+    "aspects": [
+      {
+        "aspect_key": "size",
+        "label": "negative",
+        "evidence": "не соответствует заявленному размеру",
+        "start": 0,
+        "end": 36
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "чашка очень маленькая",
+        "start": 71,
+        "end": 92
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  },
+  {
+    "id": 19,
+    "text": "Хорошая футболка на лето. Материал приятный к телу. Ворот немного широковат. На 56р-р 5 XL свободно.",
+    "aspects": [
+      {
+        "aspect_key": "material",
+        "label": "positive",
+        "evidence": "Материал приятный к телу",
+        "start": 26,
+        "end": 50
+      },
+      {
+        "aspect_key": "fit",
+        "label": "negative",
+        "evidence": "Ворот немного широковат",
+        "start": 52,
+        "end": 75
+      },
+      {
+        "aspect_key": "size",
+        "label": "neutral",
+        "evidence": "На 56р-р 5 XL свободно",
+        "start": 77,
+        "end": 99
+      }
+    ],
+    "annotator": "development-agent",
+    "source": "RuReviews, first 20 held-out candidates"
+  }
+]

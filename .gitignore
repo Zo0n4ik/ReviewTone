@@ -1,8 +1,11 @@
-.runtime/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 instance/
-data/source/
-data/reviews.csv
-.env
+.DS_Store
+*.log
+.pytest_cache/
+.ruff_cache/
+
+.runtime/
+defense/

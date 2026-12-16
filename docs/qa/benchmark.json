@@ -1,0 +1,13 @@
+{
+  "n": 5000,
+  "batches": 50,
+  "parse_and_stage_seconds": 0.013625708990730345,
+  "inference_and_sqlite_seconds": 5.591808042023331,
+  "counts": {
+    "imported": 5000,
+    "duplicate": 0,
+    "invalid": 0
+  },
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "method": "5000 unique synthetic strings, 100-row transactional batches, real deployed model, sequential execution, temporary SQLite"
+}
