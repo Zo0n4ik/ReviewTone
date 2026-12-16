@@ -26,7 +26,7 @@
 Зависимости практических устанавливаются отдельно от зависимостей веб-приложения:
 
 ```sh
-python -m pip install -r practicals/requirements.txt
+python -m pip install -r практические/requirements.txt
 ```
 
 Учебные CSV/XLSX лежат рядом с соответствующими блокнотами. В папке ООП также находятся `oop_tasks.py` и консольный симулятор `farmer.py`.
