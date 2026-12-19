@@ -8,7 +8,7 @@
 
 # ReviewTone Agro
 
-**[Открыть презентацию проекта](https://zo0n4ik.github.io/ReviewTone/presentation/)** · [PDF и PowerPoint в репозитории](defense/final/README.md)
+**[Презентация для защиты — 16 слайдов](https://zo0n4ik.github.io/ReviewTone/presentation/)** · [PDF и PowerPoint в репозитории](defense/final/README.md) · [Технические материалы — 7 слайдов](https://zo0n4ik.github.io/ReviewTone/presentation/technical.html)
 
 Локальная учебная система анализа обратной связи о пищевой продукции в сбытовом звене АПК. Авторы учебного проекта: Машков Пётр Сергеевич, Астафьев Игорь Сергеевич.
 
